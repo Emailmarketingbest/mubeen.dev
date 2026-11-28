@@ -6,8 +6,8 @@
   <title>Mubeen Mustafa — AI &amp; Automation Specialist | Python Developer | Customer Support Manager</title>
   <meta name="description" content="International digital portfolio and interactive AI &amp; Automation Lab of Mubeen Mustafa — Python Developer, Autonomous AI Agent Architect, Data Analyst, and Customer Support Manager." />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css?v=5" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
   <style>
     .contact-chip {
       display: inline-flex;
@@ -195,20 +195,18 @@
 
         <div class="portrait-card">
           <div class="portrait-frame">
-            <span class="portrait-float-tag">AI &amp; PYTHON ARCHITECT</span>
-            <img id="hero-photo" src="mubeen-hero.jpg" alt="Mubeen Mustafa Executive Portrait" />
-            <div class="portrait-overlay-grad"></div>
-            <div class="portrait-float-metric">
-              <span class="p-stat"><strong>+150%</strong> Client Growth</span>
-              <span class="p-stat"><strong>7</strong> Verified Certs</span>
-            </div>
+            <img id="hero-photo-1" class="portrait-layer" src="mubeen-hero.jpg" alt="Mubeen Mustafa Editorial Portrait" />
+            <img id="hero-photo-2" class="portrait-layer is-hidden" src="mubeen-suit.jpg" alt="Mubeen Mustafa Executive Suit Portrait" />
           </div>
           <div class="portrait-footer">
             <div>
               <div class="portrait-name">Mubeen Mustafa</div>
-              <div class="portrait-loc">BS IT (3.31 CGPA) &bull; Virtual University</div>
+              <div class="portrait-loc">BS IT (3.31 CGPA) &bull; Virtual University of Pakistan</div>
             </div>
-            <button class="photo-switch-btn" id="switch-photo-btn" type="button" title="Switch Profile Photo">Switch Photo</button>
+            <span class="badge" style="display:inline-flex;align-items:center;gap:5px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Verified
+            </span>
           </div>
         </div>
       </div>
@@ -390,24 +388,26 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
   <script>
     (function () {
       const D = window.PORTFOLIO_DATA;
 
-      // Hero portrait switcher (Editorial DSC00814 <-> Executive Suit DSC04290)
-      const photos = ["mubeen-hero.jpg", "mubeen-suit.jpg"];
-      let pIdx = 0;
-      const heroImg = document.getElementById("hero-photo");
-      document.getElementById("switch-photo-btn").addEventListener("click", () => {
-        pIdx = (pIdx + 1) % photos.length;
-        heroImg.style.opacity = "0.2";
-        setTimeout(() => {
-          heroImg.src = photos[pIdx];
-          heroImg.style.opacity = "1";
-        }, 160);
-      });
+      // Automatic scroll-triggered cross-fade between editorial & suit portraits
+      const p1 = document.getElementById("hero-photo-1");
+      const p2 = document.getElementById("hero-photo-2");
+      let showingSuit = false;
+      function syncScrollPortrait() {
+        const shouldShowSuit = window.scrollY > 90;
+        if (shouldShowSuit !== showingSuit) {
+          showingSuit = shouldShowSuit;
+          p1.classList.toggle("is-hidden", showingSuit);
+          p2.classList.toggle("is-hidden", !showingSuit);
+        }
+      }
+      window.addEventListener("scroll", syncScrollPortrait, { passive: true });
+      syncScrollPortrait();
 
       // Role rotator
       const roles = [
