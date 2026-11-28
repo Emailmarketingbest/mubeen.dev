@@ -4,53 +4,241 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mubeen Mustafa — AI &amp; Automation Specialist | Python Developer | Customer Support Manager</title>
-  <meta name="description" content="Personal digital portfolio and interactive AI &amp; Automation Lab of Mubeen Mustafa — Python Developer, AI Agent Builder, Data Analyst, and Customer Support Manager." />
+  <meta name="description" content="International digital portfolio and interactive AI &amp; Automation Lab of Mubeen Mustafa — Python Developer, Autonomous AI Agent Architect, Data Analyst, and Customer Support Manager." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--bevel);
+      transition: all var(--transition);
+    }
+    .contact-chip:hover {
+      border-color: var(--border-accent);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+    .contact-chip svg { color: var(--emerald-bright); flex-shrink: 0; }
+    [data-theme="light"] .contact-chip svg { color: var(--emerald); }
+
+    /* International Trust Strip */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 20px 0;
+      margin: 12px 0 38px;
+    }
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .trust-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+    .trust-item svg { color: var(--cyan); opacity: 0.9; }
+
+    /* 3-Pillar Executive Value Cards */
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid var(--border-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald-bright);
+      margin-bottom: 4px;
+    }
+    [data-theme="light"] .pillar-icon { color: var(--emerald); }
+
+    /* Executive Direct Contact Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(56, 189, 248, 0.08), rgba(245, 158, 11, 0.08));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-md), var(--bevel);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .cta-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cta-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      cursor: pointer;
+      text-align: left;
+    }
+    .cta-tile:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .cta-tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.14);
+      color: var(--emerald-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="light"] .cta-tile-icon { color: var(--emerald); }
+    .cta-tile-label { font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; }
+    .cta-tile-val { font-size: 0.84rem; font-weight: 700; color: var(--text); word-break: break-word; }
+
+    @media (max-width: 900px) {
+      .cta-banner { grid-template-columns: 1fr; padding: 26px; }
+    }
+    @media (max-width: 560px) {
+      .cta-contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body data-base="" data-nav="home">
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero -->
+    <!-- Executive Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
           <div class="status-pill">
             <span class="pulse-dot"></span>
-            <span>Open to AI Automation, Python Engineering &amp; Support Leadership</span>
+            <span>Available for Global Remote Roles &bull; UK, EU, US, GCC &amp; APAC</span>
           </div>
-          <h1>Building <span class="gradient-text">Autonomous AI Agents</span> &amp; Production Business Systems.</h1>
+          <h1>Engineering <span class="gradient-text">Autonomous AI Systems</span> &amp; Scaling Client Operations.</h1>
           <p class="hero-role" id="role-rotator">&gt;_ AI &amp; Automation Specialist | Python Developer</p>
           <p class="hero-desc">
-            I combine hands-on Python engineering (Playwright, PyQt6, FastAPI, SQLite, OpenAI/Ollama LLMs, Cloudflare Tunnel) with proven client operations leadership—scaling AzadSEO.com from <strong>1,000 to 2,500+ active clients (+150%)</strong> in six months.
+            I partner with growth-focused teams to ship production Python automation, self-hosted AI agents, and desktop/web business systems—backed by hands-on operations leadership that scaled AzadSEO.com from <strong>1,000 to 2,500+ active clients (+150%)</strong> in six months.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="lab/index.html">Launch Interactive AI Lab &rarr;</a>
-            <a class="btn btn-secondary" href="Mubeen_Mustafa_Executive_CV.pdf" target="_blank">Download CV (PDF)</a>
-            <a class="btn btn-ghost" href="certifications/index.html">7 Verified Certificates</a>
+            <a class="btn btn-primary" href="lab/index.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Launch Interactive AI Lab
+            </a>
+            <a class="btn btn-secondary" href="Mubeen_Mustafa_Executive_CV.pdf" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV (PDF)
+            </a>
+            <a class="btn btn-ghost" href="certifications/index.html">7 Verified Credentials</a>
           </div>
+
+          <!-- Crisp Vector Contact Chips (Zero Emojis) -->
           <div class="hero-meta">
-            <span>&#128205; Faisalabad, Pakistan</span>
-            <button type="button" class="meta-copy" style="background:none;color:inherit;font:inherit;" onclick="navigator.clipboard?.writeText('0341-1677117');window.showToast?.('Phone copied: 0341-1677117');">&#128222; 0341-1677117</button>
-            <button type="button" class="meta-copy" style="background:none;color:inherit;font:inherit;" onclick="navigator.clipboard?.writeText('mubeenmustafa117gbeast@gmail.com');window.showToast?.('Email copied to clipboard!');">&#9993; mubeenmustafa117gbeast@gmail.com</button>
-            <a href="https://linkedin.com/in/mubeen-mustafa" target="_blank" rel="noopener">&#128279; LinkedIn</a>
+            <span class="contact-chip" style="cursor:default;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Faisalabad, Pakistan (UTC+5)
+            </span>
+            <button type="button" class="contact-chip" onclick="navigator.clipboard?.writeText('+92 341 1677117');window.showToast?.('Phone copied: +92 341 1677117');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +92 341 1677117
+            </button>
+            <button type="button" class="contact-chip" onclick="navigator.clipboard?.writeText('mubeenmustafa117gbeast@gmail.com');window.showToast?.('Email copied to clipboard');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              mubeenmustafa117gbeast@gmail.com
+            </button>
+            <a class="contact-chip" href="https://linkedin.com/in/mubeen-mustafa" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn Profile
+            </a>
           </div>
         </div>
 
         <div class="portrait-card">
           <div class="portrait-frame">
-            <span class="portrait-float-tag">AI &amp; PYTHON</span>
-            <img src="mubeen-portrait.png" alt="Mubeen Mustafa Portrait" />
+            <span class="portrait-float-tag">AI &amp; PYTHON ARCHITECT</span>
+            <img id="hero-photo" src="mubeen-hero.jpg" alt="Mubeen Mustafa Executive Portrait" />
+            <div class="portrait-overlay-grad"></div>
+            <div class="portrait-float-metric">
+              <span class="p-stat"><strong>+150%</strong> Client Growth</span>
+              <span class="p-stat"><strong>7</strong> Verified Certs</span>
+            </div>
           </div>
           <div class="portrait-footer">
             <div>
               <div class="portrait-name">Mubeen Mustafa</div>
               <div class="portrait-loc">BS IT (3.31 CGPA) &bull; Virtual University</div>
             </div>
-            <span class="portrait-badge">LIVE 2026</span>
+            <button class="photo-switch-btn" id="switch-photo-btn" type="button" title="Switch Profile Photo">Switch Photo</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Credibility & Verified Institutions Strip -->
+    <section class="trust-strip">
+      <div class="container trust-inner">
+        <span class="trust-label">Verified Credentials &amp; Track Record</span>
+        <div class="trust-logos">
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Cisco Networking Academy
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Virtual University (BS IT)
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            DigiSkills.pk / Ignite (5 Certs)
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Corvit Systems (Full Stack)
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            AzadSEO.com (2,500+ Clients)
+          </span>
         </div>
       </div>
     </section>
@@ -60,6 +248,42 @@
       <div class="kpi-grid" id="kpi-grid"></div>
     </section>
 
+    <!-- Why International Teams Work With Me (3 Executive Pillars) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Executive Value Proposition</div>
+            <h2 class="section-title">Why Global Teams &amp; Founders Trust My Delivery</h2>
+            <p class="section-sub">A rare hybrid of production Python/AI engineering and real-world customer operations management—built for reliability, transparency, and measurable ROI.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card pillar-card">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+            </div>
+            <h3>Autonomous AI &amp; Browser Automation</h3>
+            <p>Self-hosted AI agents built with Python, Playwright, FastAPI, OpenAI/Ollama LLMs, WebSockets, and Cloudflare Tunnel for secure, 24/7 operational execution.</p>
+          </div>
+          <div class="card pillar-card">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Production Desktop &amp; Data Systems</h3>
+            <p>End-to-end business applications packaged as standalone Windows EXEs (PyQt6, SQLite LAN sync, ReportLab PDFs, Matplotlib analytics) deployed in live offices.</p>
+          </div>
+          <div class="card pillar-card">
+            <div class="pillar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>High-Retention Client Operations</h3>
+            <p>Proven track record scaling client operations by +150% (1,000 to 2,500+ clients in 6 months) with structured SOPs, escalation resolution, and professional English communication.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive AI & Automation Lab Preview -->
     <section class="section">
       <div class="container">
@@ -67,7 +291,7 @@
           <div>
             <div class="eyebrow">Interactive Engineering Sandbox</div>
             <h2 class="section-title">AI &amp; Automation Project Lab</h2>
-            <p class="section-sub">Don't just read a static resume—run live browser simulations of my autonomous AI agents, WhatsApp automation, payroll analytics, and support operations.</p>
+            <p class="section-sub">Evaluate my engineering approach hands-on through five live browser simulations of my AI agents, WhatsApp automation, payroll analytics, and support operations.</p>
           </div>
           <a class="btn btn-ghost btn-sm" href="lab/index.html">View All 5 Labs &rarr;</a>
         </div>
@@ -105,22 +329,60 @@
       </div>
     </section>
 
-    <!-- Credentials Preview -->
+    <!-- International Direct Engagement Banner -->
     <section class="section">
       <div class="container">
-        <div class="card" style="background:linear-gradient(135deg, rgba(16,185,129,0.10), rgba(6,182,212,0.08));border-color:var(--border-accent);padding:32px;">
-          <div class="section-head" style="margin-bottom:18px;">
-            <div>
-              <div class="eyebrow">Verified Credentials &amp; Toolkit</div>
-              <h2 class="section-title">7 Verified Certificates + Ready-to-Use Templates</h2>
-              <p class="section-sub">Inspect Cisco Networking Academy, Corvit Systems, and all 5 DigiSkills.pk certificates with Credential IDs—or grab my reusable AI &amp; Support Ops templates.</p>
-            </div>
+        <div class="cta-banner">
+          <div>
+            <div class="eyebrow">Direct International Engagement</div>
+            <h2 class="section-title" style="margin-bottom:10px;">Ready to Scale Your AI Workflows or Client Operations?</h2>
+            <p style="color:var(--text-secondary);margin:0 0 18px;">
+              Available for full-time remote engineering roles, AI automation consulting, and customer operations leadership. Verified credentials and downloadable CV ready for immediate review.
+            </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="certifications/index.html">Inspect Certificates</a>
-              <a class="btn btn-secondary" href="toolkit/index.html">Open Toolkit</a>
+              <a class="btn btn-primary btn-sm" href="certifications/index.html">Inspect All 7 Certificates</a>
+              <a class="btn btn-secondary btn-sm" href="toolkit/index.html">Download Ops Toolkit</a>
             </div>
           </div>
-          <div class="tag-list" id="cert-strip"></div>
+
+          <div class="cta-contact-grid">
+            <button type="button" class="cta-tile" onclick="navigator.clipboard?.writeText('mubeenmustafa117gbeast@gmail.com');window.showToast?.('Email copied to clipboard');">
+              <span class="cta-tile-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div>
+                <div class="cta-tile-label">Direct Email</div>
+                <div class="cta-tile-val">Copy Email</div>
+              </div>
+            </button>
+            <button type="button" class="cta-tile" onclick="navigator.clipboard?.writeText('+92 341 1677117');window.showToast?.('Phone copied: +92 341 1677117');">
+              <span class="cta-tile-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <div class="cta-tile-label">Phone / WhatsApp</div>
+                <div class="cta-tile-val">+92 341 1677117</div>
+              </div>
+            </button>
+            <a class="cta-tile" href="https://linkedin.com/in/mubeen-mustafa" target="_blank" rel="noopener">
+              <span class="cta-tile-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </span>
+              <div>
+                <div class="cta-tile-label">LinkedIn</div>
+                <div class="cta-tile-val">/in/mubeen-mustafa</div>
+              </div>
+            </a>
+            <a class="cta-tile" href="Mubeen_Mustafa_Executive_CV.pdf" target="_blank">
+              <span class="cta-tile-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <div>
+                <div class="cta-tile-label">Executive CV</div>
+                <div class="cta-tile-val">PDF &amp; DOCX</div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -133,6 +395,19 @@
   <script>
     (function () {
       const D = window.PORTFOLIO_DATA;
+
+      // Hero portrait switcher (Editorial DSC00814 <-> Executive Suit DSC04290)
+      const photos = ["mubeen-hero.jpg", "mubeen-suit.jpg"];
+      let pIdx = 0;
+      const heroImg = document.getElementById("hero-photo");
+      document.getElementById("switch-photo-btn").addEventListener("click", () => {
+        pIdx = (pIdx + 1) % photos.length;
+        heroImg.style.opacity = "0.2";
+        setTimeout(() => {
+          heroImg.src = photos[pIdx];
+          heroImg.style.opacity = "1";
+        }, 160);
+      });
 
       // Role rotator
       const roles = [
@@ -162,7 +437,7 @@
         <div class="card">
           <div class="card-top">
             <span class="badge ${l.badgeClass}">${l.badge}</span>
-            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--emerald);">LIVE</span>
+            <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);">LIVE</span>
           </div>
           <h3>${l.title}</h3>
           <p>${l.desc}</p>
@@ -172,7 +447,7 @@
         </div>
       `).join("");
 
-      // Featured Projects (top 4)
+      // Featured Projects
       document.getElementById("home-projects").innerHTML = D.projects.slice(0, 4).map(pr => `
         <div class="card">
           <div class="card-top">
@@ -188,7 +463,7 @@
         </div>
       `).join("");
 
-      // Skills Matrix with Filter
+      // Skills Matrix
       const cats = ["All", ...D.skills.map(s => s.category)];
       const filterBar = document.getElementById("skill-filters");
       const skillsGrid = document.getElementById("skills-grid");
@@ -211,11 +486,6 @@
         });
       }
       renderSkills();
-
-      // Cert strip
-      document.getElementById("cert-strip").innerHTML = D.certifications.map(c =>
-        `<span class="tag">${c.title} &bull; ${c.issuer.split(" / ")[0]}</span>`
-      ).join("");
     })();
   </script>
 </body>

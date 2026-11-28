@@ -1,6 +1,6 @@
 /* ==========================================================================
-   APP.JS — Multi-Theme Switcher, 3D Mouse Tilt, 3D Neural Particle Field,
-   Scroll Reveal, Progress Bar, Toast Copy & Command Palette (Ctrl+K)
+   APP.JS — Executive International UI, Crisp Inline SVG Icons (Zero Emojis),
+   Multi-Theme Switcher, 3D Mouse Tilt, 3D Neural Field & Command Palette
    ========================================================================== */
 
 (function () {
@@ -8,24 +8,32 @@
   const activeNav = document.body.getAttribute("data-nav") || "home";
   const p = window.PORTFOLIO_DATA ? window.PORTFOLIO_DATA.profile : null;
 
+  // Crisp Vector SVG Icon Set (Zero Emojis)
+  const SVG = {
+    sun: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>`,
+    search: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`
+  };
+
   // 1. Multi-Theme Initialization
-  const validThemes = ["dark", "light", "midnight", "cyber"];
-  let activeTheme = localStorage.getItem("mm_theme") || "dark";
+  const validThemes = ["dark", "light", "gold", "emerald"];
+  let activeTheme = localStorage.getItem("mm_theme_v2") || "dark";
   if (!validThemes.includes(activeTheme)) activeTheme = "dark";
   document.documentElement.setAttribute("data-theme", activeTheme);
 
   function setTheme(theme) {
     activeTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("mm_theme", theme);
+    localStorage.setItem("mm_theme_v2", theme);
     const sel = document.getElementById("theme-select");
     if (sel) sel.value = theme;
     const btn = document.getElementById("theme-toggle");
-    if (btn) btn.innerHTML = theme === "light" ? "&#9790;" : "&#9728;";
+    if (btn) btn.innerHTML = theme === "light" ? SVG.moon : SVG.sun;
     window.dispatchEvent(new CustomEvent("mm-theme-change", { detail: theme }));
   }
 
-  // 2. Inject Top Scroll Progress Bar & 3D Neural Canvas
+  // 2. Scroll Progress Bar & 3D Neural Canvas
   const prog = document.createElement("div");
   prog.id = "scroll-progress";
   document.body.prepend(prog);
@@ -40,7 +48,7 @@
     prog.style.width = `${Math.min(100, Math.max(0, pct))}%`;
   }, { passive: true });
 
-  // 3. Render Sticky Glass Header with Theme Switcher
+  // 3. Render Sticky Glass Header
   const navItems = [
     { key: "home", label: "Home", href: `${base}index.html` },
     { key: "projects", label: "Projects", href: `${base}projects/index.html` },
@@ -68,19 +76,20 @@
         </nav>
         <div class="nav-actions">
           <button class="cmd-trigger" id="open-cmd" type="button" title="Quick Jump (Ctrl+K)">
-            <span>Quick Jump</span>
+            ${SVG.search}
+            <span>Search</span>
             <span class="kbd">Ctrl K</span>
           </button>
           <select id="theme-select" class="theme-select" aria-label="Select Color Theme" title="Switch Theme">
-            <option value="dark">Dark Obsidian</option>
-            <option value="light">Light Executive</option>
-            <option value="midnight">Royal Midnight</option>
-            <option value="cyber">Cyber AI</option>
+            <option value="dark">Titanium AI</option>
+            <option value="light">Executive Light</option>
+            <option value="gold">Obsidian Gold</option>
+            <option value="emerald">Neural Emerald</option>
           </select>
-          <button class="icon-btn" id="theme-toggle" type="button" title="Quick Toggle Light / Dark" aria-label="Quick Toggle Light / Dark">
-            ${activeTheme === "light" ? "&#9790;" : "&#9728;"}
+          <button class="icon-btn" id="theme-toggle" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle Light or Dark Theme">
+            ${activeTheme === "light" ? SVG.moon : SVG.sun}
           </button>
-          <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Menu">&#9776;</button>
+          <button class="icon-btn mobile-toggle" id="mobile-toggle" type="button" aria-label="Menu">${SVG.menu}</button>
         </div>
       </div>
       <div class="mobile-drawer" id="mobile-drawer">
@@ -114,7 +123,7 @@
               <span class="brand-mark">MM</span>
               <span>Mubeen Mustafa</span>
             </div>
-            <div style="font-size:0.86rem;color:var(--text-muted);">${p.location} &bull; ${p.phone} &bull; ${p.email}</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);">Faisalabad, Pakistan (UTC+5) &bull; +92 341 1677117 &bull; ${p.email}</div>
           </div>
           <div class="footer-links">
             <a href="${base}projects/index.html">Projects</a>
@@ -125,14 +134,14 @@
           </div>
         </div>
         <div class="footer-note">
-          <span>&copy; 2026 Mubeen Mustafa. Built with 3D interactive motion &amp; multi-theme support for GitHub Pages.</span>
-          <span>Interactive lab simulations use safe synthetic sample data; all credentials &amp; career metrics are verified.</span>
+          <span>&copy; 2026 Mubeen Mustafa &mdash; AI &amp; Automation Specialist, Python Developer &amp; Customer Support Manager.</span>
+          <span>Remote-ready for international engagements (UK, EU, US, GCC &amp; APAC).</span>
         </div>
       </div>
     `;
   }
 
-  // 5. Toast Helper & Click-to-Copy
+  // 5. Toast Helper
   const toastEl = document.createElement("div");
   toastEl.className = "mm-toast";
   document.body.appendChild(toastEl);
@@ -149,7 +158,7 @@
     if (el.dataset.tiltBound) return;
     el.dataset.tiltBound = "1";
     el.classList.add("tilt-card");
-    const maxTilt = el.classList.contains("portrait-card") ? 11 : 6;
+    const maxTilt = el.classList.contains("portrait-card") ? 9 : 5.5;
 
     el.addEventListener("mousemove", e => {
       const rect = el.getBoundingClientRect();
@@ -180,7 +189,7 @@
   }, { threshold: 0.08 });
 
   function enhanceElements() {
-    document.querySelectorAll(".portrait-card, .kpi-card, .card, .timeline-item").forEach(el => {
+    document.querySelectorAll(".portrait-card, .kpi-card, .card, .timeline-item, .pillar-card").forEach(el => {
       bindTilt(el);
       if (!el.classList.contains("reveal") && !el.closest(".hero")) {
         el.classList.add("reveal");
@@ -201,8 +210,8 @@
     x: Math.random(),
     y: Math.random(),
     z: 0.3 + Math.random() * 0.9,
-    vx: (Math.random() - 0.5) * 0.00032,
-    vy: (Math.random() - 0.5) * 0.00032
+    vx: (Math.random() - 0.5) * 0.00028,
+    vy: (Math.random() - 0.5) * 0.00028
   }));
 
   function resize() {
@@ -212,8 +221,8 @@
   resize();
   window.addEventListener("resize", resize);
   window.addEventListener("mousemove", e => {
-    mouse.tx = (e.clientX / Math.max(1, width) - 0.5) * 34;
-    mouse.ty = (e.clientY / Math.max(1, height) - 0.5) * 34;
+    mouse.tx = (e.clientX / Math.max(1, width) - 0.5) * 32;
+    mouse.ty = (e.clientY / Math.max(1, height) - 0.5) * 32;
   }, { passive: true });
 
   function draw3DField() {
@@ -222,8 +231,8 @@
     ctx.clearRect(0, 0, width, height);
 
     const style = getComputedStyle(document.documentElement);
-    const dotCol = style.getPropertyValue("--particle-color").trim() || "rgba(16,185,129,0.45)";
-    const lineCol = style.getPropertyValue("--particle-line").trim() || "rgba(6,182,212,0.14)";
+    const dotCol = style.getPropertyValue("--particle-color").trim() || "rgba(129,140,248,0.46)";
+    const lineCol = style.getPropertyValue("--particle-line").trim() || "rgba(56,189,248,0.14)";
 
     const screenPts = pts.map(pt => {
       pt.x = (pt.x + pt.vx + 1) % 1;
@@ -231,7 +240,7 @@
       return {
         sx: pt.x * width + mouse.x * pt.z,
         sy: pt.y * height + mouse.y * pt.z,
-        r: 1.4 + pt.z * 1.9
+        r: 1.4 + pt.z * 1.8
       };
     });
 
@@ -241,7 +250,7 @@
       for (let j = i + 1; j < screenPts.length; j++) {
         const dx = screenPts[i].sx - screenPts[j].sx;
         const dy = screenPts[i].sy - screenPts[j].sy;
-        if (dx * dx + dy * dy < 17000) {
+        if (dx * dx + dy * dy < 17500) {
           ctx.beginPath();
           ctx.moveTo(screenPts[i].sx, screenPts[i].sy);
           ctx.lineTo(screenPts[j].sx, screenPts[j].sy);
@@ -265,10 +274,10 @@
   const cmdItems = [
     ...navItems.map(n => ({ title: n.label, cat: "Page", href: n.href })),
     ...(window.PORTFOLIO_DATA ? window.PORTFOLIO_DATA.labs.map(l => ({ title: l.title, cat: "Interactive Lab", href: `${base}${l.path}` })) : []),
-    { title: "Switch Theme: Dark Obsidian", cat: "Theme", action: () => setTheme("dark") },
-    { title: "Switch Theme: Light Executive", cat: "Theme", action: () => setTheme("light") },
-    { title: "Switch Theme: Royal Midnight", cat: "Theme", action: () => setTheme("midnight") },
-    { title: "Switch Theme: Cyber AI", cat: "Theme", action: () => setTheme("cyber") },
+    { title: "Theme: Titanium AI (Dark)", cat: "Theme", action: () => setTheme("dark") },
+    { title: "Theme: Executive Light", cat: "Theme", action: () => setTheme("light") },
+    { title: "Theme: Obsidian Gold", cat: "Theme", action: () => setTheme("gold") },
+    { title: "Theme: Neural Emerald", cat: "Theme", action: () => setTheme("emerald") },
     { title: "Download Executive CV (PDF)", cat: "Download", href: `${base}Mubeen_Mustafa_Executive_CV.pdf` },
     { title: "Download Executive CV (DOCX)", cat: "Download", href: `${base}Mubeen_Mustafa_Executive_CV.docx` },
     { title: "Download Full Toolkit Pack (ZIP)", cat: "Download", href: `${base}docs/Mubeen_AI_Support_Toolkit_Pack.zip` }
@@ -280,8 +289,8 @@
   backdrop.innerHTML = `
     <div class="cmd-modal" role="dialog" aria-label="Quick Navigation">
       <div class="cmd-input-wrap">
-        <span style="color:var(--emerald);font-weight:800;">&gt;_</span>
-        <input id="cmd-input" type="text" placeholder="Jump to any page, lab, theme, or CV download..." autocomplete="off" />
+        ${SVG.search}
+        <input id="cmd-input" type="text" placeholder="Jump to any page, interactive lab, theme, or CV download..." autocomplete="off" />
         <span class="kbd">ESC</span>
       </div>
       <div class="cmd-results" id="cmd-results"></div>
@@ -308,7 +317,7 @@
     cmdResults.querySelectorAll(".cmd-item").forEach(el => {
       const item = filtered[Number(el.dataset.idx)];
       if (item && item.action) {
-        el.addEventListener("click", e => { e.preventDefault(); item.action(); closeCmd(); window.showToast(`Theme switched: ${item.title.replace("Switch Theme: ", "")}`); });
+        el.addEventListener("click", e => { e.preventDefault(); item.action(); closeCmd(); window.showToast(`Switched to ${item.title.replace("Theme: ", "")}`); });
       }
     });
   }

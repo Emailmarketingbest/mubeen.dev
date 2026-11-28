@@ -3,6 +3,7 @@
 > **Interactive Portfolio & AI Project Lab**
 > **Owner:** Mubeen Mustafa (AI & Automation Specialist | Python Developer | Customer Support Manager | Data Analytics)
 > **Location:** Faisalabad, Pakistan
+> **Live Portfolio:** https://emailmarketingbest.github.io/mubeen.dev/
 > **Hosting Target:** GitHub Pages (Root Upload Ready)
 
 ## Quick GitHub Pages Deployment
