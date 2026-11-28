@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Client Growth Operations — Mubeen Mustafa AI Lab</title>
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body data-base="../../" data-nav="lab">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow"><a href="../index.html">&larr; Back to AI Lab</a> &bull; Lab 04</div>
+      <h1>Support &amp; Client Growth Operations Dashboard</h1>
+      <p>Interactive operational view modeling Mubeen's 1,000 &rarr; 2,500+ client scaling (+150% in six months) paired with a live escalation triage board (synthetic ticket queue).</p>
+    </section>
+
+    <div class="kpi-grid" style="margin-top:0;">
+      <div class="kpi-card">
+        <div class="kpi-value">1,000 &rarr; 2,500+</div>
+        <div class="kpi-label">Client Growth</div>
+        <div class="kpi-sub">+150% within six months</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="q-open" style="color:var(--amber);">2</div>
+        <div class="kpi-label">Open Escalations</div>
+        <div class="kpi-sub">Click "Resolve" to update live</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="q-resolved" style="color:var(--emerald);">2</div>
+        <div class="kpi-label">Resolved Tickets</div>
+        <div class="kpi-sub">End-to-end root cause closure</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color:var(--cyan);">100%</div>
+        <div class="kpi-label">SOP Documented</div>
+        <div class="kpi-sub">Audit-ready client records</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="lab-panel">
+        <div class="eyebrow">6-Month Client Growth Trajectory</div>
+        <div style="position:relative;height:250px;margin-top:10px;">
+          <canvas id="opsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="eyebrow">Live Escalation Triage Queue</div>
+        <div class="filter-bar" id="t-filters" style="margin-bottom:14px;"></div>
+        <div id="t-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../../assets/js/chart.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const tickets = [
+        { id: "ESC-401", client: "Global Retail Client", issue: "SEO crawl budget drop after migration", priority: "High", status: "Investigating" },
+        { id: "ESC-402", client: "E-Commerce Partner", issue: "Automated invoice sync mismatch", priority: "Medium", status: "Investigating" },
+        { id: "ESC-399", client: "SaaS Account #118", issue: "Outreach delivery report clarification", priority: "Low", status: "Resolved" },
+        { id: "ESC-398", client: "Agency Retainer #42", issue: "CRM record deduplication & SLA review", priority: "High", status: "Resolved" }
+      ];
+      let filter = "All";
+
+      function render() {
+        document.getElementById("q-open").textContent = tickets.filter(t => t.status !== "Resolved").length;
+        document.getElementById("q-resolved").textContent = tickets.filter(t => t.status === "Resolved").length;
+
+        const bar = document.getElementById("t-filters");
+        bar.innerHTML = ["All", "Investigating", "Resolved"].map(f =>
+          `<button class="filter-btn ${f === filter ? "active" : ""}" data-f="${f}">${f}</button>`
+        ).join("");
+        bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; render(); }));
+
+        const list = filter === "All" ? tickets : tickets.filter(t => t.status === filter);
+        document.getElementById("t-list").innerHTML = list.map(t => `
+          <div style="padding:12px 14px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${t.id} &bull; ${t.client}</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">${t.issue} (${t.priority} Priority)</div>
+            </div>
+            ${t.status === "Resolved"
+              ? `<span class="badge">Resolved</span>`
+              : `<button class="btn btn-primary btn-sm resolve-btn" data-id="${t.id}">Mark Resolved</button>`}
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".resolve-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = tickets.find(x => x.id === btn.dataset.id);
+            if (item) { item.status = "Resolved"; render(); }
+          });
+        });
+      }
+
+      new Chart(document.getElementById("opsChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["Start", "Mo 1", "Mo 2", "Mo 3", "Mo 4", "Mo 5", "Mo 6"],
+          datasets: [{
+            label: "Active Clients",
+            data: [1000, 1220, 1480, 1750, 2020, 2280, 2500],
+            backgroundColor: "rgba(16, 185, 129, 0.78)",
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.12)" } },
+            x: { ticks: { color: "#94a3b8" }, grid: { display: false } }
+          }
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

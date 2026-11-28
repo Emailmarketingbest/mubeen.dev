@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Mubeen Mustafa</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-base="../" data-nav="projects">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Shipped Software &amp; AI Systems</div>
+      <h1>Production Projects &amp; Architecture</h1>
+      <p>Autonomous AI agents, standalone Windows desktop applications, business web tools, and computer vision systems engineered for real-world operational impact.</p>
+    </section>
+
+    <div class="filter-bar" id="proj-filters"></div>
+    <div class="grid-2" id="proj-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const projects = window.PORTFOLIO_DATA.projects;
+      const cats = ["All", "AI Agents", "Desktop Apps", "Web Apps", "Computer Vision"];
+      let current = "All";
+      const bar = document.getElementById("proj-filters");
+      const grid = document.getElementById("proj-grid");
+
+      function render() {
+        bar.innerHTML = cats.map(c => `<button class="filter-btn ${c === current ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+        const list = current === "All" ? projects : projects.filter(p => p.category === current);
+        grid.innerHTML = list.map(pr => `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge ${pr.badgeClass}">${pr.badge}</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);font-family:var(--font-mono);">${pr.category}</span>
+            </div>
+            <h3>${pr.title}</h3>
+            <p>${pr.summary}</p>
+            <ul style="margin:4px 0 6px;padding-left:18px;font-size:0.88rem;color:var(--text-secondary);">
+              ${pr.highlights.map(h => `<li style="margin-bottom:5px;">${h}</li>`).join("")}
+            </ul>
+            <div class="tag-list">${pr.tech.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <div style="padding-top:12px;">
+              <a class="btn btn-primary btn-sm" href="../${pr.labPath}">${pr.labLabel} &rarr;</a>
+            </div>
+          </article>
+        `).join("");
+        bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { current = b.dataset.cat; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

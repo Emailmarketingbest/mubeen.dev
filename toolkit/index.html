@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; Operations Toolkit — Mubeen Mustafa</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-base="../" data-nav="toolkit">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Reusable Engineering &amp; Operations Assets</div>
+      <h1>AI, Automation &amp; Support Ops Toolkit</h1>
+      <p>Practical DOCX blueprints and formula-driven XLSX trackers modeled on my real workflows—ready to download individually or as a complete ZIP bundle.</p>
+      <div class="hero-cta" style="margin-top:20px;margin-bottom:0;">
+        <a class="btn btn-primary" href="../docs/Mubeen_AI_Support_Toolkit_Pack.zip" download>Download Complete Toolkit Pack (ZIP)</a>
+      </div>
+    </section>
+
+    <div class="grid-2" id="toolkit-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      document.getElementById("toolkit-grid").innerHTML = window.PORTFOLIO_DATA.toolkit.map(t => `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge ${t.format === "XLSX" ? "badge-cyan" : ""}">${t.category}</span>
+            <span class="tag">${t.format}</span>
+          </div>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+          <div style="margin-top:auto;padding-top:12px;">
+            <a class="btn btn-secondary btn-sm" href="../${t.file}" download>Download ${t.format} &darr;</a>
+          </div>
+        </article>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Business AI Agent Simulator — Mubeen Mustafa AI Lab</title>
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <style>
+    .chat-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #f8fafc;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #132038;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+    }
+    .msg-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body data-base="../../" data-nav="lab">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow"><a href="../index.html">&larr; Back to AI Lab</a> &bull; Lab 02</div>
+      <h1>WhatsApp Business AI Agent Simulator</h1>
+      <p>Test how Mubeen's Baileys + FastAPI + SQLite + Cloudflare Tunnel WhatsApp agent handles 24/7 customer inquiries, order lookups, and live human-escalation handoffs.</p>
+    </section>
+
+    <div class="lab-shell">
+      <div class="lab-panel">
+        <div class="eyebrow">Quick Customer Prompts</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
+          <button class="btn btn-secondary btn-sm quick-msg" type="button" data-msg="Check order status #AZ-4092">Check order status #AZ-4092</button>
+          <button class="btn btn-secondary btn-sm quick-msg" type="button" data-msg="What are your monthly SEO package prices?">SEO package pricing inquiry</button>
+          <button class="btn btn-secondary btn-sm quick-msg" type="button" data-msg="I need urgent help with a billing escalation">Urgent billing escalation</button>
+          <button class="btn btn-secondary btn-sm quick-msg" type="button" data-msg="Place a new order for Technical Audit">Place new order</button>
+        </div>
+
+        <div class="eyebrow">Live AI Telemetry</div>
+        <div style="font-size:0.86rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:8px;">
+          <div><strong>Detected Intent:</strong> <span id="t-intent" style="color:var(--emerald);font-family:var(--font-mono);">READY</span></div>
+          <div><strong>Confidence:</strong> <span id="t-conf" style="color:var(--cyan);font-family:var(--font-mono);">&mdash;</span></div>
+          <div><strong>Routing Action:</strong> <span id="t-route" style="font-family:var(--font-mono);">24/7 Autonomous Mode</span></div>
+          <div><strong>SQLite Audit Log:</strong> <span id="t-db" style="font-family:var(--font-mono);color:var(--text-muted);">0 records written</span></div>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="card-top" style="margin-bottom:12px;">
+          <span class="badge badge-violet">WhatsApp AI Agent &bull; FastAPI + Baileys</span>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--emerald);">24/7 ONLINE</span>
+        </div>
+        <div class="chat-box" id="chat-box">
+          <div class="msg msg-bot">
+            Assalam-o-Alaikum! Welcome to AzadSEO Automated Support. Ask me about an order (e.g., <strong>#AZ-4092</strong>), service pricing, or request a human specialist anytime.
+            <div class="msg-meta">AI Agent &bull; Auto-Greeting</div>
+          </div>
+        </div>
+        <form id="chat-form" style="display:flex;gap:10px;margin-top:12px;">
+          <input id="chat-input" class="input" type="text" placeholder="Type a customer message..." required />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const box = document.getElementById("chat-box");
+      const input = document.getElementById("chat-input");
+      let dbCount = 0;
+
+      function classify(text) {
+        const q = text.toLowerCase();
+        if (q.includes("4092") || q.includes("order status") || q.includes("track")) {
+          return {
+            intent: "ORDER_STATUS_LOOKUP",
+            conf: "97.4%",
+            route: "SQLite Query -> Auto-Reply",
+            reply: "Order #AZ-4092 (Technical SEO + Outreach Pack) is currently IN PROGRESS (85% complete). Estimated delivery: Tomorrow by 5:00 PM PKT. Would you like the latest progress PDF?"
+          };
+        }
+        if (q.includes("price") || q.includes("package") || q.includes("cost")) {
+          return {
+            intent: "PRICING_INQUIRY",
+            conf: "95.8%",
+            route: "Knowledge Base -> Auto-Reply",
+            reply: "Our standard plans cover Starter SEO Audit, Growth Retainer, and Custom Automation. Reply with your website URL and target market so I can prepare an exact quote right away."
+          };
+        }
+        if (q.includes("urgent") || q.includes("escalat") || q.includes("human") || q.includes("billing")) {
+          return {
+            intent: "HIGH_PRIORITY_ESCALATION",
+            conf: "98.2%",
+            route: "HUMAN HANDOFF -> Support Manager Queue",
+            reply: "I've flagged your message as a Priority Escalation and logged Ticket #ESC-884. Mubeen Mustafa (Customer Support Manager) has been alerted via the PyQt6 operator console for immediate follow-up."
+          };
+        }
+        if (q.includes("new order") || q.includes("buy") || q.includes("audit")) {
+          return {
+            intent: "ORDER_INTAKE",
+            conf: "93.1%",
+            route: "SQLite Draft Order -> Auto-Reply",
+            reply: "Great! I've opened a draft order for a Technical Audit. Please share your business name and primary domain, and I'll generate your invoice link automatically."
+          };
+        }
+        return {
+          intent: "GENERAL_INQUIRY",
+          conf: "88.5%",
+          route: "LLM Response -> Auto-Reply",
+          reply: "Thanks for reaching out! I can help check an order (try #AZ-4092), explain service options, or connect you directly to our support manager if it's urgent."
+        };
+      }
+
+      function send(text) {
+        if (!text.trim()) return;
+        const u = document.createElement("div");
+        u.className = "msg msg-user";
+        u.innerHTML = `${text}<div class="msg-meta">Customer &bull; Just now</div>`;
+        box.appendChild(u);
+        box.scrollTop = box.scrollHeight;
+
+        const res = classify(text);
+        dbCount += 2;
+        document.getElementById("t-intent").textContent = res.intent;
+        document.getElementById("t-conf").textContent = res.conf;
+        document.getElementById("t-route").textContent = res.route;
+        document.getElementById("t-db").textContent = `${dbCount} records written`;
+
+        setTimeout(() => {
+          const b = document.createElement("div");
+          b.className = "msg msg-bot";
+          b.innerHTML = `${res.reply}<div class="msg-meta">AI Agent &bull; ${res.intent} (${res.conf})</div>`;
+          box.appendChild(b);
+          box.scrollTop = box.scrollHeight;
+        }, 380);
+      }
+
+      document.getElementById("chat-form").addEventListener("submit", e => {
+        e.preventDefault();
+        send(input.value);
+        input.value = "";
+      });
+      document.querySelectorAll(".quick-msg").forEach(btn => {
+        btn.addEventListener("click", () => send(btn.dataset.msg));
+      });
+    })();
+  </script>
+</body>
+</html>

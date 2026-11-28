@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verified Certifications — Mubeen Mustafa</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-base="../" data-nav="certifications">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Verified Credentials Vault</div>
+      <h1>7 Official Certificates &amp; Credentials</h1>
+      <p>Every certificate below is bundled directly in this repository for instant viewing and download, complete with official issue dates, batch records, and Credential IDs.</p>
+    </section>
+
+    <div class="filter-bar" id="cert-filters"></div>
+    <div class="grid-2" id="cert-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const certs = window.PORTFOLIO_DATA.certifications;
+      const cats = ["All", "AI & Data", "Web & Dev", "Marketing & Digital"];
+      let current = "All";
+      const bar = document.getElementById("cert-filters");
+      const grid = document.getElementById("cert-grid");
+
+      function render() {
+        bar.innerHTML = cats.map(c => `<button class="filter-btn ${c === current ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+        const list = current === "All" ? certs : certs.filter(c => c.category === current);
+        grid.innerHTML = list.map(c => `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge ${c.category === "AI & Data" ? "" : (c.category === "Web & Dev" ? "badge-cyan" : "badge-amber")}">${c.category}</span>
+              <span class="tag">${c.fileType}</span>
+            </div>
+            <h3>${c.title}</h3>
+            <p style="font-weight:700;color:var(--text);">${c.issuer}</p>
+            <div style="font-size:0.86rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+              <span><strong>Issued / Completed:</strong> ${c.date}</span>
+              <span><strong>Program / Batch:</strong> ${c.batch}</span>
+              <span><strong>Credential ID:</strong> <code style="color:var(--emerald);">${c.certId}</code></span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px;">
+              <a class="btn btn-primary btn-sm" href="../${c.file}" target="_blank">View Certificate (${c.fileType})</a>
+              <a class="btn btn-secondary btn-sm" href="../${c.file}" download>Download</a>
+              ${c.verifyUrl ? `<a class="btn btn-ghost btn-sm" href="${c.verifyUrl}" target="_blank" rel="noopener">Verify Online &nearr;</a>` : ""}
+            </div>
+          </article>
+        `).join("");
+        bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { current = b.dataset.cat; render(); }));
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

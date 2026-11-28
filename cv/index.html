@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive CV — Mubeen Mustafa</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-base="../" data-nav="cv">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Curriculum Vitae</div>
+      <h1>Mubeen Mustafa &mdash; Executive CV</h1>
+      <p>Download the ATS-friendly PDF or editable Microsoft Word (DOCX) version, or review the complete resume below.</p>
+      <div class="hero-cta no-print" style="margin-top:20px;margin-bottom:0;">
+        <a class="btn btn-primary" href="../Mubeen_Mustafa_Executive_CV.pdf" target="_blank">Download PDF CV</a>
+        <a class="btn btn-secondary" href="../Mubeen_Mustafa_Executive_CV.docx" download>Download DOCX CV</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">Print Page</button>
+      </div>
+    </section>
+
+    <article class="card" style="padding:32px;gap:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;border-bottom:1px solid var(--border);padding-bottom:18px;">
+        <div>
+          <h2 style="margin:0;font-size:1.8rem;">Mubeen Mustafa</h2>
+          <div style="color:var(--emerald);font-weight:700;margin-top:4px;">AI &amp; Automation Specialist | Python Developer | Customer Support Manager | Data Analytics</div>
+          <div style="color:var(--text-muted);font-size:0.9rem;margin-top:6px;">
+            Faisalabad, Pakistan &bull; 0341-1677117 &bull; mubeenmustafa117gbeast@gmail.com &bull;
+            <a href="https://linkedin.com/in/mubeen-mustafa" target="_blank" style="color:var(--cyan);">linkedin.com/in/mubeen-mustafa</a>
+          </div>
+        </div>
+        <div class="cv-portrait-frame"><img src="../mubeen-portrait.png" alt="Mubeen Mustafa" /></div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Professional Summary</div>
+        <p id="cv-summary"></p>
+      </div>
+
+      <div>
+        <div class="eyebrow">Professional Experience</div>
+        <div id="cv-exp" style="display:flex;flex-direction:column;gap:16px;margin-top:8px;"></div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Selected Projects</div>
+        <div id="cv-proj" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;"></div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Education</div>
+        <p style="margin-top:6px;"><strong>BS Information Technology</strong> &mdash; Virtual University of Pakistan (2020 &ndash; 2024) &bull; <strong>CGPA: 3.31 / 4.00</strong></p>
+      </div>
+
+      <div>
+        <div class="eyebrow">Verified Certifications (7)</div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Certification</th>
+                <th>Issuer</th>
+                <th>Date</th>
+                <th>Credential ID</th>
+              </tr>
+            </thead>
+            <tbody id="cv-certs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Languages</div>
+        <p style="margin-top:6px;"><strong>English</strong> (Professional) &bull; <strong>Urdu</strong> (Native) &bull; <strong>Punjabi</strong> (Native)</p>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      document.getElementById("cv-summary").textContent = D.profile.summary;
+      document.getElementById("cv-exp").innerHTML = D.experience.map(e => `
+        <div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>${e.role} &mdash; ${e.org}</strong>
+            <span style="color:var(--emerald);font-weight:700;font-size:0.88rem;">${e.period}</span>
+          </div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">${e.location}${e.subline ? " &bull; " + e.subline : ""}</div>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.9rem;color:var(--text-secondary);">
+            ${e.bullets.map(b => `<li style="margin-bottom:4px;">${b}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      document.getElementById("cv-proj").innerHTML = D.projects.map(p => `
+        <div>
+          <strong>${p.title}</strong> <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--cyan);">[${p.tech.join(", ")}]</span>
+          <p style="margin-top:3px;">${p.summary}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("cv-certs").innerHTML = D.certifications.map(c => `
+        <tr>
+          <td><strong>${c.title}</strong></td>
+          <td>${c.issuer}</td>
+          <td>${c.date}</td>
+          <td><code>${c.certId}</code></td>
+        </tr>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

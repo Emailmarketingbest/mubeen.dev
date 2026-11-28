@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary &amp; Commission Analytics Lab — Mubeen Mustafa AI Lab</title>
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body data-base="../../" data-nav="lab">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow"><a href="../index.html">&larr; Back to AI Lab</a> &bull; Lab 03</div>
+      <h1>Salary &amp; Commission Analytics Lab</h1>
+      <p>Browser model of Mubeen's live PyQt6 + SQLite + Matplotlib + ReportLab desktop payroll application. Add sales records to test tiered commission calculation and live bar-chart updates (sample synthetic data).</p>
+    </section>
+
+    <div class="lab-shell">
+      <div class="lab-panel">
+        <div class="eyebrow">Add Daily Sales Entry</div>
+        <form id="sale-form">
+          <div class="field">
+            <label for="emp-name">Employee Name</label>
+            <input id="emp-name" class="input" type="text" placeholder="e.g., Bilal Ahmed" required />
+          </div>
+          <div class="field">
+            <label for="emp-shift">Shift</label>
+            <select id="emp-shift" class="select">
+              <option value="Morning">Morning Shift</option>
+              <option value="Evening">Evening Shift</option>
+              <option value="Night">Night Shift</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="emp-base">Base Salary (PKR)</label>
+            <input id="emp-base" class="input" type="number" value="45000" min="0" required />
+          </div>
+          <div class="field">
+            <label for="emp-sales">Monthly Sales (PKR)</label>
+            <input id="emp-sales" class="input" type="number" value="280000" min="0" required />
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">Add &amp; Recalculate</button>
+        </form>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;">
+          <strong>Commission Tiers:</strong> &lt;150k = 3% &bull; 150k&ndash;300k = 5% &bull; &gt;300k = 8%.
+        </p>
+        <button class="btn btn-secondary btn-sm" id="csv-btn" type="button" style="width:100%;margin-top:6px;">Export Payroll CSV</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="lab-panel">
+          <div class="eyebrow">Live Performance Bar Chart</div>
+          <div style="position:relative;height:240px;margin-top:8px;">
+            <canvas id="salChart"></canvas>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Shift</th>
+                <th class="num">Base (PKR)</th>
+                <th class="num">Sales (PKR)</th>
+                <th class="num">Tier</th>
+                <th class="num">Commission</th>
+                <th class="num">Total Payout</th>
+              </tr>
+            </thead>
+            <tbody id="sal-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../../assets/js/chart.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    (function () {
+      let rows = [
+        { name: "Hamza R.", shift: "Morning", base: 45000, sales: 340000 },
+        { name: "Ayesha K.", shift: "Evening", base: 48000, sales: 265000 },
+        { name: "Usman T.", shift: "Night", base: 50000, sales: 410000 },
+        { name: "Zainab M.", shift: "Morning", base: 42000, sales: 140000 }
+      ];
+
+      function calc(r) {
+        const rate = r.sales > 300000 ? 0.08 : (r.sales >= 150000 ? 0.05 : 0.03);
+        const comm = Math.round(r.sales * rate);
+        return { rate, comm, total: r.base + comm };
+      }
+
+      const ctx = document.getElementById("salChart").getContext("2d");
+      const chart = new Chart(ctx, {
+        type: "bar",
+        data: { labels: [], datasets: [
+          { label: "Base Salary (PKR)", data: [], backgroundColor: "#06b6d4", borderRadius: 6 },
+          { label: "Commission (PKR)", data: [], backgroundColor: "#10b981", borderRadius: 6 }
+        ]},
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: "#94a3b8" }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.12)" } }
+          },
+          plugins: { legend: { labels: { color: "#cbd5e1" } } }
+        }
+      });
+
+      function render() {
+        document.getElementById("sal-body").innerHTML = rows.map(r => {
+          const c = calc(r);
+          return `
+            <tr>
+              <td><strong>${r.name}</strong></td>
+              <td>${r.shift}</td>
+              <td class="num">${r.base.toLocaleString()}</td>
+              <td class="num">${r.sales.toLocaleString()}</td>
+              <td class="num">${Math.round(c.rate * 100)}%</td>
+              <td class="num" style="color:var(--emerald);font-weight:700;">${c.comm.toLocaleString()}</td>
+              <td class="num"><strong>${c.total.toLocaleString()}</strong></td>
+            </tr>
+          `;
+        }).join("");
+        chart.data.labels = rows.map(r => r.name);
+        chart.data.datasets[0].data = rows.map(r => r.base);
+        chart.data.datasets[1].data = rows.map(r => calc(r).comm);
+        chart.update();
+      }
+
+      document.getElementById("sale-form").addEventListener("submit", e => {
+        e.preventDefault();
+        rows.push({
+          name: document.getElementById("emp-name").value.trim(),
+          shift: document.getElementById("emp-shift").value,
+          base: Number(document.getElementById("emp-base").value) || 0,
+          sales: Number(document.getElementById("emp-sales").value) || 0
+        });
+        document.getElementById("emp-name").value = "";
+        render();
+      });
+
+      document.getElementById("csv-btn").addEventListener("click", () => {
+        const lines = ["Employee,Shift,Base_PKR,Sales_PKR,Rate,Commission_PKR,Total_Payout_PKR"];
+        rows.forEach(r => {
+          const c = calc(r);
+          lines.push(`"${r.name}",${r.shift},${r.base},${r.sales},${Math.round(c.rate*100)}%,${c.comm},${c.total}`);
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+        a.download = "salary_commission_report.csv";
+        a.click();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

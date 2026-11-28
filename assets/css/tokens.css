@@ -1,0 +1,154 @@
+/* ==========================================================================
+   TOKENS.CSS — Multi-Theme High-Class Design System (Dark, Light, Midnight, Cyber)
+   Includes Automatic Inverse Photo Frame Contrast (White on Dark / Black on Light)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dark: #059669;
+  --cyan: #06b6d4;
+  --cyan-bright: #22d3ee;
+  --violet: #8b5cf6;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+
+  --bg: #050a14;
+  --bg-elevated: #0a1222;
+  --surface: #0f1a2e;
+  --surface-hover: #152540;
+  --surface-glass: rgba(15, 26, 46, 0.74);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-accent: rgba(16, 185, 129, 0.42);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.52);
+  --shadow-glow: 0 0 48px rgba(16, 185, 129, 0.20);
+  --nav-bg: rgba(5, 10, 20, 0.84);
+  --code-bg: #060b16;
+  --particle-color: rgba(16, 185, 129, 0.48);
+  --particle-line: rgba(6, 182, 212, 0.14);
+
+  /* Photo Frame Contrast Rule: White frame background when theme is Dark */
+  --photo-frame-bg: #ffffff;
+  --photo-frame-border: #ffffff;
+  --photo-frame-ring: rgba(255, 255, 255, 0.25);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --container: 1200px;
+  --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --emerald: #059669;
+  --emerald-bright: #10b981;
+  --emerald-dark: #047857;
+  --cyan: #0284c7;
+  --cyan-bright: #0ea5e9;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --rose: #e11d48;
+
+  --bg: #f4f7fb;
+  --bg-elevated: #e9eff7;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-accent: rgba(5, 150, 105, 0.38);
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 18px 40px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 40px rgba(5, 150, 105, 0.14);
+  --nav-bg: rgba(244, 247, 251, 0.88);
+  --code-bg: #0f172a;
+  --particle-color: rgba(5, 150, 105, 0.34);
+  --particle-line: rgba(2, 132, 199, 0.12);
+
+  /* Photo Frame Contrast Rule: Black frame background when theme is Light */
+  --photo-frame-bg: #080c14;
+  --photo-frame-border: #0f172a;
+  --photo-frame-ring: rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="midnight"] {
+  --emerald: #38bdf8;
+  --emerald-bright: #7dd3fc;
+  --emerald-dark: #0284c7;
+  --cyan: #f59e0b;
+  --cyan-bright: #fbbf24;
+  --violet: #818cf8;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+
+  --bg: #040816;
+  --bg-elevated: #091229;
+  --surface: #0e1a38;
+  --surface-hover: #14254d;
+  --surface-glass: rgba(14, 26, 56, 0.78);
+  --border: rgba(125, 211, 252, 0.15);
+  --border-accent: rgba(56, 189, 248, 0.42);
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --grid-line: rgba(56, 189, 248, 0.05);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.56);
+  --shadow-glow: 0 0 48px rgba(56, 189, 248, 0.22);
+  --nav-bg: rgba(4, 8, 22, 0.86);
+  --code-bg: #040814;
+  --particle-color: rgba(56, 189, 248, 0.48);
+  --particle-line: rgba(245, 158, 11, 0.14);
+
+  /* Dark theme -> White photo frame */
+  --photo-frame-bg: #ffffff;
+  --photo-frame-border: #ffffff;
+  --photo-frame-ring: rgba(255, 255, 255, 0.26);
+}
+
+[data-theme="cyber"] {
+  --emerald: #a855f7;
+  --emerald-bright: #c084fc;
+  --emerald-dark: #9333ea;
+  --cyan: #22d3ee;
+  --cyan-bright: #67e8f9;
+  --violet: #ec4899;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+
+  --bg: #070512;
+  --bg-elevated: #110c24;
+  --surface: #171130;
+  --surface-hover: #211842;
+  --surface-glass: rgba(23, 17, 48, 0.76);
+  --border: rgba(192, 132, 252, 0.18);
+  --border-accent: rgba(168, 85, 247, 0.48);
+  --text: #faf5ff;
+  --text-secondary: #d8b4fe;
+  --text-muted: #a78bfa;
+  --grid-line: rgba(168, 85, 247, 0.06);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 52px rgba(168, 85, 247, 0.25);
+  --nav-bg: rgba(7, 5, 18, 0.86);
+  --code-bg: #06040f;
+  --particle-color: rgba(192, 132, 252, 0.5);
+  --particle-line: rgba(34, 211, 238, 0.16);
+
+  /* Dark theme -> White photo frame */
+  --photo-frame-bg: #ffffff;
+  --photo-frame-border: #ffffff;
+  --photo-frame-ring: rgba(255, 255, 255, 0.28);
+}

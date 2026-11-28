@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience &amp; Education — Mubeen Mustafa</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body data-base="../" data-nav="experience">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">Career Trajectory</div>
+      <h1>Experience, Leadership &amp; Education</h1>
+      <p>Combining high-growth customer support leadership at AzadSEO.com with consecutive public-sector teaching contracts and a BS in Information Technology.</p>
+    </section>
+
+    <div class="grid-2" style="margin-bottom:36px;align-items:stretch;">
+      <div class="card">
+        <div class="eyebrow">Verified Operational Impact</div>
+        <h3>AzadSEO.com Client Scaling (+150% in 6 Months)</h3>
+        <p>Active client base grew from 1,000 to over 2,500 clients while maintaining structured escalation resolution, technical documentation, and team coordination.</p>
+        <div style="position:relative;height:230px;margin-top:8px;">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Academic Foundation</div>
+        <h3>BS Information Technology</h3>
+        <p style="font-weight:700;color:var(--emerald);">Virtual University of Pakistan &bull; 2020 – 2024</p>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin:12px 0;">
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-value" style="font-size:1.5rem;">3.31</div>
+            <div class="kpi-label" style="font-size:0.84rem;">CGPA / 4.00</div>
+          </div>
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-value" style="font-size:1.5rem;color:var(--cyan);">OpenCV</div>
+            <div class="kpi-label" style="font-size:0.84rem;">Facial Recognition FYP</div>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;"><strong>Languages:</strong> English (Professional) &bull; Urdu (Native) &bull; Punjabi (Native)</p>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:14px;">Professional Timeline</div>
+    <div class="timeline" id="exp-timeline"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/chart.min.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const exp = window.PORTFOLIO_DATA.experience;
+      document.getElementById("exp-timeline").innerHTML = exp.map(e => `
+        <div class="timeline-item">
+          <div class="card-top" style="flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;font-size:1.25rem;">${e.role} &mdash; <span style="color:var(--emerald);">${e.org}</span></h3>
+              <div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">${e.location} &bull; ${e.period}</div>
+              ${e.subline ? `<div style="font-size:0.83rem;color:var(--cyan);margin-top:4px;font-family:var(--font-mono);">${e.subline}</div>` : ""}
+            </div>
+            <span class="badge">${e.badge}</span>
+          </div>
+          <ul style="margin:12px 0 0;padding-left:20px;color:var(--text-secondary);font-size:0.94rem;">
+            ${e.bullets.map(b => `<li style="margin-bottom:6px;">${b}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      const ctx = document.getElementById("growthChart").getContext("2d");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Month 0", "Month 1", "Month 2", "Month 3", "Month 4", "Month 5", "Month 6"],
+          datasets: [{
+            label: "Active Clients (AzadSEO.com)",
+            data: [1000, 1220, 1480, 1750, 2020, 2280, 2500],
+            borderColor: "#10b981",
+            backgroundColor: "rgba(16, 185, 129, 0.16)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: "#34d399"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: false, min: 800, grid: { color: "rgba(148,163,184,0.12)" }, ticks: { color: "#94a3b8" } },
+            x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

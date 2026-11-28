@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azad SEO Live Invoice Builder — Mubeen Mustafa AI Lab</title>
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <style>
+    .invoice-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .invoice-sheet table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .invoice-sheet th, .invoice-sheet td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 0.88rem; }
+    .invoice-sheet th { background: #0f172a; color: #ffffff; }
+    .invoice-sheet .num { text-align: right; }
+  </style>
+</head>
+<body data-base="../../" data-nav="lab">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero no-print">
+      <div class="eyebrow"><a href="../index.html">&larr; Back to AI Lab</a> &bull; Lab 05</div>
+      <h1>Azad SEO Live Invoice Builder</h1>
+      <p>Interactive web invoicing tool inspired by Mubeen's Tailwind + JavaScript + html2pdf.js web app. Customize line items, tax/discount rates, save history locally, and print or save as PDF.</p>
+    </section>
+
+    <div class="lab-shell">
+      <div class="lab-panel no-print">
+        <div class="eyebrow">Invoice Controls</div>
+        <div class="field">
+          <label for="inv-client">Client / Company Name</label>
+          <input id="inv-client" class="input" type="text" value="Acme Digital Solutions" />
+        </div>
+        <div class="field">
+          <label for="inv-curr">Currency</label>
+          <select id="inv-curr" class="select">
+            <option value="PKR ">PKR</option>
+            <option value="$">USD ($)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="inv-tax">Tax (%)</label>
+            <input id="inv-tax" class="input" type="number" value="5" min="0" max="50" />
+          </div>
+          <div class="field">
+            <label for="inv-disc">Discount (%)</label>
+            <input id="inv-disc" class="input" type="number" value="10" min="0" max="50" />
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+        <div class="eyebrow">Add Line Item</div>
+        <div class="field">
+          <input id="item-desc" class="input" type="text" placeholder="Service description..." />
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field"><input id="item-qty" class="input" type="number" value="1" min="1" placeholder="Qty" /></div>
+          <div class="field"><input id="item-rate" class="input" type="number" value="25000" min="0" placeholder="Rate" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="add-item" type="button">+ Add Item</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="invoice-sheet" id="invoice-preview">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:14px;">
+          <div>
+            <h2 style="margin:0;color:#0f172a;">INVOICE</h2>
+            <div style="font-size:0.85rem;color:#475569;margin-top:4px;">Mubeen Mustafa &bull; AI &amp; Digital Services</div>
+          </div>
+          <div style="text-align:right;font-size:0.85rem;color:#334155;">
+            <div><strong>Invoice #:</strong> INV-2026-104</div>
+            <div><strong>Bill To:</strong> <span id="out-client">Acme Digital Solutions</span></div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="num">Qty</th>
+              <th class="num">Rate</th>
+              <th class="num">Line Total</th>
+              <th class="no-print" style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="inv-rows"></tbody>
+        </table>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <div style="width:260px;font-size:0.9rem;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="out-sub">0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Discount:</span><span id="out-disc">0</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Tax:</span><span id="out-tax">0</span></div>
+            <div style="display:flex;justify-content:space-between;border-top:2px solid #0f172a;padding-top:8px;font-size:1.05rem;">
+              <strong>Grand Total:</strong><strong id="out-total" style="color:#059669;">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    (function () {
+      let items = [
+        { desc: "Python Workflow Automation Setup", qty: 1, rate: 45000 },
+        { desc: "WhatsApp Business AI Agent Integration", qty: 1, rate: 35000 }
+      ];
+
+      function render() {
+        const curr = document.getElementById("inv-curr").value;
+        const taxPct = Number(document.getElementById("inv-tax").value) || 0;
+        const discPct = Number(document.getElementById("inv-disc").value) || 0;
+        document.getElementById("out-client").textContent = document.getElementById("inv-client").value || "Client";
+
+        let sub = 0;
+        document.getElementById("inv-rows").innerHTML = items.map((it, idx) => {
+          const line = it.qty * it.rate;
+          sub += line;
+          return `
+            <tr>
+              <td>${it.desc}</td>
+              <td class="num">${it.qty}</td>
+              <td class="num">${curr}${it.rate.toLocaleString()}</td>
+              <td class="num"><strong>${curr}${line.toLocaleString()}</strong></td>
+              <td class="no-print"><button type="button" data-i="${idx}" class="del-btn" style="border:none;background:none;color:#e11d48;cursor:pointer;font-weight:800;">&times;</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        const disc = Math.round(sub * (discPct / 100));
+        const taxedBase = sub - disc;
+        const tax = Math.round(taxedBase * (taxPct / 100));
+        const total = taxedBase + tax;
+
+        document.getElementById("out-sub").textContent = curr + sub.toLocaleString();
+        document.getElementById("out-disc").textContent = "-" + curr + disc.toLocaleString();
+        document.getElementById("out-tax").textContent = "+" + curr + tax.toLocaleString();
+        document.getElementById("out-total").textContent = curr + total.toLocaleString();
+
+        document.querySelectorAll(".del-btn").forEach(b => {
+          b.addEventListener("click", () => { items.splice(Number(b.dataset.i), 1); render(); });
+        });
+      }
+
+      ["inv-client", "inv-curr", "inv-tax", "inv-disc"].forEach(id => {
+        document.getElementById(id).addEventListener("input", render);
+      });
+      document.getElementById("add-item").addEventListener("click", () => {
+        const desc = document.getElementById("item-desc").value.trim();
+        if (!desc) return;
+        items.push({
+          desc,
+          qty: Math.max(1, Number(document.getElementById("item-qty").value) || 1),
+          rate: Math.max(0, Number(document.getElementById("item-rate").value) || 0)
+        });
+        document.getElementById("item-desc").value = "";
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
